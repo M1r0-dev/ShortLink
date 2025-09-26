@@ -12,6 +12,7 @@ type Link struct {
 	Id          int64     `db:"id" json:"id"`
 	Hash        string    `db:"hash" json:"hash"`
 	OriginalURL string    `db:"original_url" json:"original_url"`
+	Shortlink   string    `db:"short_link", json:"short_link"`
 	CreatedAt   time.Time `db:"created_at" json:"created_at"`
 	Clicks      int64     `db:"clicks" json:"clicks"`
 }

@@ -26,10 +26,11 @@ func Run(cfg *config.Config) {
 
 	linkservice := service.New(
 		persistent.New(pg),
+		cfg.BaseURL.URL,
 	)
 	addr := ":" + cfg.HTTP.Port
 	httpServ := httpserver.New(httpserver.WithAddress(addr))
-	linkcontroller := handlers.NewLinkController(linkservice, "/shortli")
+	linkcontroller := handlers.NewLinkController(linkservice)
 	controller.SetupRouter(httpServ.Router(), linkcontroller)
 
 	httpServ.Start()

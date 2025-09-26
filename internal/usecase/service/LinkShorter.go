@@ -9,11 +9,13 @@ import (
 
 type LinkShorter struct {
 	repo repo.LinkRepo
+	baseURL string
 }
 
-func New(r repo.LinkRepo) *LinkShorter {
+func New(r repo.LinkRepo, base string) *LinkShorter {
 	return &LinkShorter{
 		r,
+		base,
 	}
 }
 
@@ -21,6 +23,7 @@ func (ls *LinkShorter) CreateShortLink(ctx context.Context, original string) (*e
 	link := entity.NewLink(
 		original,
 	)
+	link.Shortlink = ls.baseURL
 	err := ls.repo.StoreLink(ctx, link)
 	if err != nil {
 		return nil, err

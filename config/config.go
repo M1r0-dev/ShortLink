@@ -14,6 +14,7 @@ type (
 		Log     Log
 		PG      PG
 		Swagger Swagger
+		BaseURL BaseURL
 	}
 
 	// App
@@ -42,6 +43,10 @@ type (
 	//Swagger
 	Swagger struct {
 		Enabled bool `env:"SWAGGER_ENABLED" envDefault:"false"`
+	}
+
+	BaseURL struct {
+		URL string `env:"BASE_URL", required`
 	}
 
 )

@@ -53,11 +53,11 @@ func (r *LinkRepo) StoreLink(ctx context.Context, link *entity.Link) error {
 	if link.Hash == "" {
 		return fmt.Errorf("failed to generate unique hash")
 	}
-
+	link.Shortlink = link.Shortlink + "/" + link.Hash
 	sql, args, err := r.Builder.
 		Insert("links").
-		Columns("hash", "original_url", "created_at", "clicks").
-		Values(link.Hash, link.OriginalURL, link.CreatedAt, link.Clicks).
+		Columns("hash", "original_url", "short_link", "created_at", "clicks").
+		Values(link.Hash, link.OriginalURL, link.Shortlink, link.CreatedAt, link.Clicks).
 		Suffix("RETURNING id").
 		ToSql()
 

@@ -5,26 +5,23 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"github.com/M1r0-dev/ShortLink/internal/controller/http/dto"
 	"github.com/M1r0-dev/ShortLink/internal/usecase"
 	"github.com/go-chi/chi/v5"
 )
 
 type LinkController struct {
 	linkService usecase.LinkShorter 
-	BaseURL     string
 }
 
-func NewLinkController(linkService usecase.LinkShorter , baseURL string) *LinkController {
+func NewLinkController(linkService usecase.LinkShorter) *LinkController {
 	return &LinkController{
 		linkService: linkService,
-		BaseURL:     baseURL,
 	}
 }
 
 func (c *LinkController) CreateShortLink(w http.ResponseWriter, r *http.Request) {
-	var req struct {
-		URL string `json:"url"`
-	}
+	var req dto.CreateShortLinkRequest
 
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid JSON", http.StatusBadRequest)
@@ -36,13 +33,12 @@ func (c *LinkController) CreateShortLink(w http.ResponseWriter, r *http.Request)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+	var resp dto.CreateShortLinkResponse
+	resp.ShortURL = link.Shortlink
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{
-		"short_url":    c.BaseURL + "/" + link.Hash,
-		"hash":         link.Hash,
-		"original_url": link.OriginalURL,
-	})
+
+	json.NewEncoder(w).Encode(resp)
 }
 
 func (c *LinkController) Redirect(w http.ResponseWriter, r *http.Request) {
